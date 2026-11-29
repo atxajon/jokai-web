@@ -58,7 +58,7 @@ const PAGES = {
             "iritziak", "faq", "agenda", "kontaktua"],
     nav: [["nor-gara/", "nav_gara"], ["jokoak/", "nav_jokoak"],
           ["ikuskizunak/", "nav_ikuskizunak"], ["#txalaparta", "nav_txalaparta"],
-          ["#musika", "nav_musika"], ["#profesionalak", "nav_zerbitzuak"]],
+          ["#musika", "nav_musika"], ["zerbitzuak/", "nav_zerbitzuak"]],
   },
   larun: {
     content: "../larun", homeHref: "../",   /* la página vive en /larun/ */
@@ -72,41 +72,56 @@ const PAGES = {
     order: ["hero", "sarrera"],
     nav: [["./", "nav_gara"], ["../jokoak/", "nav_jokoak"],
           ["../ikuskizunak/", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
-          ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+          ["../#musika", "nav_musika"], ["../zerbitzuak/", "nav_zerbitzuak"]],
   },
   jokoak: {
     content: "../jokoak", homeHref: "../",   /* la página vive en /jokoak/ */
     order: ["hero", "jokolista"],
     nav: [["../nor-gara/", "nav_gara"], ["./", "nav_jokoak"],
           ["../ikuskizunak/", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
-          ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+          ["../#musika", "nav_musika"], ["../zerbitzuak/", "nav_zerbitzuak"]],
   },
   kantauri: {
     content: "../kantauri", homeHref: "../",   /* la página vive en /kantauri/ */
     order: ["hero", "sarrera"],
     nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"],
           ["../ikuskizunak/", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
-          ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+          ["../#musika", "nav_musika"], ["../zerbitzuak/", "nav_zerbitzuak"]],
   },
   ikuskizunak: {
     content: "../ikuskizunak", homeHref: "../",   /* la página vive en /ikuskizunak/ */
     order: ["hero", "jokolista"],
     nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"], ["./", "nav_ikuskizunak"],
-          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../zerbitzuak/", "nav_zerbitzuak"]],
   },
   mugarri: {
     content: "../mugarri", homeHref: "../",   /* la página vive en /mugarri/ */
     order: ["hero", "sarrera"],
     nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"], ["../ikuskizunak/", "nav_ikuskizunak"],
-          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../zerbitzuak/", "nav_zerbitzuak"]],
   },
   arnasa: {
     content: "../arnasa", homeHref: "../",   /* la página vive en /arnasa/ */
     order: ["hero", "sarrera"],
     nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"], ["../ikuskizunak/", "nav_ikuskizunak"],
-          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../zerbitzuak/", "nav_zerbitzuak"]],
+  },
+  zerbitzuak: {
+    content: "../zerbitzuak", homeHref: "../",   /* la página vive en /zerbitzuak/ */
+    order: ["hero", "zerbitzuak"],
+    nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"], ["../ikuskizunak/", "nav_ikuskizunak"],
+          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["./", "nav_zerbitzuak"]],
   },
 };
+/* Paletas de prueba: ?palette=indigo|mar|bosque|ambar (se recuerda) */
+(function () {
+  try {
+    const q = new URLSearchParams(location.search).get("palette");
+    if (q) localStorage.setItem("jokai_palette", q);
+    const p = localStorage.getItem("jokai_palette") || "indigo";
+    if (p !== "base") document.documentElement.dataset.palette = p;
+  } catch (e) { document.documentElement.dataset.palette = "indigo"; }
+})();
 const PAGE = PAGES[document.body.dataset.page] || PAGES.home;
 const contentUrl = (lang) => `${PAGE.content}.${lang}.md`;
 
@@ -352,6 +367,16 @@ R.jokolista = (s) => {
       ${it.fields.cta ? `<span class="card__cta">${esc(it.fields.cta)} <span aria-hidden="true">→</span></span>` : ""}
     </a>`).join("");
   return section("jokolista", s.fields, `<div class="grid grid-2">${items}</div>`);
+};
+
+/* Lista de servicios: tarjetas informativas (sin enlace) */
+R.zerbitzuak = (s) => {
+  const items = splitItems(s.body).map((it) => `
+    <article class="card card--service">
+      <h3>${esc(it.title)}</h3>
+      ${md(it.body)}
+    </article>`).join("");
+  return section("zerbitzuak", s.fields, `<div class="grid grid-2">${items}</div>`);
 };
 
 /* Envoltorio común de sección con cabecera */

@@ -1,19 +1,21 @@
 /* ===================================================================
    JOKAI · styles.css
-   Dirección: "Egurra eta harria" (madera y piedra).
-   Roble quemado + piedra cálida + verde de monte; rojo sua con cuentagotas.
+   Dirección: "Telón y foco" (productora de artes escénicas).
+   Noche de teatro (tinta violeta) + foco dorado + telón granate +
+   papel cálido; rojo señal solo para el punto "en directo".
+   Los nombres de variable se mantienen (oak = foco, monte = telón).
    =================================================================== */
 
 :root {
-  --ink:      #17130F;
-  --ink-2:    #221B14;
-  --oak:      #B07D3C;
-  --oak-deep: #6E4A22;
-  --stone:    #ECE4D6;
-  --stone-2:  #DDD2BC;
-  --monte:    #213F34;
-  --monte-2:  #2E5848;
-  --sua:      #A3301E;
+  --ink:      #15111C;
+  --ink-2:    #211A2B;
+  --oak:      #E3A22E;
+  --oak-deep: #8A5A0F;
+  --stone:    #F2ECE2;
+  --stone-2:  #DCD2C2;
+  --monte:    #4A1523;
+  --monte-2:  #6B2236;
+  --sua:      #E03A2F;
   --txuri:    #FBF8F1;
 
   --display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -23,6 +25,13 @@
   --wrap: 1080px;
   --r: 4px;
 }
+
+/* --- PALETAS DE PRUEBA (borrar al elegir) ---------------------------
+   Se activan con  ?palette=indigo|mar|bosque|ambar  (se recuerda). */
+:root[data-palette="indigo"] { --ink:#14101F; --ink-2:#1E1830; --oak:#F0B64A; --oak-deep:#7E5410; --stone:#F3EEE6; --stone-2:#DDD4C6; --monte:#2E2166; --monte-2:#473A8C; --sua:#F0B64A; }
+:root[data-palette="mar"]    { --ink:#0E1A24; --ink-2:#16273A; --oak:#E8B04A; --oak-deep:#7C5410; --stone:#F1EDE4; --stone-2:#D9D3C4; --monte:#0F3A44; --monte-2:#1A5764; --sua:#E8B04A; }
+:root[data-palette="bosque"] { --ink:#0F1612; --ink-2:#18231D; --oak:#E0B65A; --oak-deep:#7A5A14; --stone:#EFEBDD; --stone-2:#D8D2BE; --monte:#1D4636; --monte-2:#2C614B; --sua:#E0B65A; }
+:root[data-palette="ambar"]  { --ink:#191513; --ink-2:#26201C; --oak:#E8892B; --oak-deep:#8A4A0C; --stone:#F4ECDF; --stone-2:#E0D3BD; --monte:#1E2F4B; --monte-2:#2F4570; --sua:#E8892B; }
 
 * { box-sizing: border-box; }
 
@@ -197,6 +206,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; font-weight: 800; }
 .card--game .card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .card--game h3 { margin: 0; font-size: 32px; color: var(--oak); }
 .card--game a { color: var(--oak); text-underline-offset: 3px; }
+.card--service { border-top: 4px solid var(--oak); padding-top: 28px; }
 .card--link {
   display: block; text-decoration: none;
   transition: transform .15s ease, border-color .15s ease;
@@ -370,7 +380,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; font-weight: 800; }
   .hero__video, .hero--video::before { display: none; }
   /* Sin movimiento: fotograma fijo del vídeo como fondo */
   .hero--video {
-    background: linear-gradient(rgba(23,19,15,.62), rgba(23,19,15,.84)), url("video/cabecera.jpg") center / cover no-repeat;
+    background: linear-gradient(rgba(21,17,28,.62), rgba(21,17,28,.84)), url("video/cabecera.jpg") center / cover no-repeat;
   }
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
