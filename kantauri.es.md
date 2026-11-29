@@ -27,6 +27,6 @@ slogan: Kantauri
 
 
 <!-- @sarrera -->
-Kantauri, su nueva colección, que recupera trabajos, oficios y tradiciones populares para transformarlos en experiencias lúdicas y participativas.
+Kantauri es la nueva colección de Jokai, que recupera trabajos, oficios y tradiciones populares para transformarlos en experiencias lúdicas y participativas.
 
 La instalación combina cultura, juego y creatividad, acercando al público a la memoria colectiva y poniendo en valor elementos de la cultura vasca de una manera activa, cercana y divertida.

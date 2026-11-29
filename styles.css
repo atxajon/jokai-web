@@ -368,5 +368,9 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.02; font-weight: 800; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__video, .hero--video::before { display: none; }
+  /* Sin movimiento: fotograma fijo del vídeo como fondo */
+  .hero--video {
+    background: linear-gradient(rgba(23,19,15,.62), rgba(23,19,15,.84)), url("video/cabecera.jpg") center / cover no-repeat;
+  }
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

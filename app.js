@@ -57,7 +57,7 @@ const PAGES = {
     order: ["hero", "norentzat", "jokoak", "profesionalak",
             "iritziak", "faq", "agenda", "kontaktua"],
     nav: [["nor-gara/", "nav_gara"], ["jokoak/", "nav_jokoak"],
-          ["#ikuskizunak", "nav_ikuskizunak"], ["#txalaparta", "nav_txalaparta"],
+          ["ikuskizunak/", "nav_ikuskizunak"], ["#txalaparta", "nav_txalaparta"],
           ["#musika", "nav_musika"], ["#profesionalak", "nav_zerbitzuak"]],
   },
   larun: {
@@ -71,22 +71,40 @@ const PAGES = {
     content: "../nor-gara", homeHref: "../",   /* la página vive en /nor-gara/ */
     order: ["hero", "sarrera"],
     nav: [["./", "nav_gara"], ["../jokoak/", "nav_jokoak"],
-          ["../#ikuskizunak", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
+          ["../ikuskizunak/", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
           ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
   },
   jokoak: {
     content: "../jokoak", homeHref: "../",   /* la página vive en /jokoak/ */
     order: ["hero", "jokolista"],
     nav: [["../nor-gara/", "nav_gara"], ["./", "nav_jokoak"],
-          ["../#ikuskizunak", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
+          ["../ikuskizunak/", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
           ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
   },
   kantauri: {
     content: "../kantauri", homeHref: "../",   /* la página vive en /kantauri/ */
     order: ["hero", "sarrera"],
     nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"],
-          ["../#ikuskizunak", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
+          ["../ikuskizunak/", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
           ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+  },
+  ikuskizunak: {
+    content: "../ikuskizunak", homeHref: "../",   /* la página vive en /ikuskizunak/ */
+    order: ["hero", "jokolista"],
+    nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"], ["./", "nav_ikuskizunak"],
+          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+  },
+  mugarri: {
+    content: "../mugarri", homeHref: "../",   /* la página vive en /mugarri/ */
+    order: ["hero", "sarrera"],
+    nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"], ["../ikuskizunak/", "nav_ikuskizunak"],
+          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+  },
+  arnasa: {
+    content: "../arnasa", homeHref: "../",   /* la página vive en /arnasa/ */
+    order: ["hero", "sarrera"],
+    nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"], ["../ikuskizunak/", "nav_ikuskizunak"],
+          ["../#txalaparta", "nav_txalaparta"], ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
   },
 };
 const PAGE = PAGES[document.body.dataset.page] || PAGES.home;
@@ -412,6 +430,7 @@ async function render(lang) {
 function wireUp() {
   document.querySelectorAll(".hero__video").forEach((v) => {
     v.muted = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); return; }
     const p = v.play();
     if (p && p.catch) p.catch(() => { /* autoplay bloqueado: queda la imagen de fondo */ });
   });

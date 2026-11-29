@@ -67,11 +67,11 @@ Familia osoarentzako jolas parte-hartzailea. Mariren mendian girotua, jokalariek
 
 [Larun ezagutu](larun/)
 
-### Mugarri
-tag: Helduagoa · Kulturala
-Geruza sakonagoko jolasa, sinbologia eta estrategiarekin. Euskal mitologiaren irakurketa heldua, talde eta gazteentzat aproposa.
+### Kantauri
+tag: Bilduma berria · Instalazioa
+Lanak, lanbideak eta herri-tradizioak berreskuratzen dituen jokoen instalazioa, jolas- eta parte-hartze-esperientzia bihurtuta. Kultura, jolasa eta sormena komunitate osoarentzat.
 
-[Mugarri ezagutu](#kontaktua)
+[Kantauri ezagutu](kantauri/)
 
 
 <!-- @profesionalak -->

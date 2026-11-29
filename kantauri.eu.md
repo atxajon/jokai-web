@@ -27,6 +27,6 @@ slogan: Kantauri
 
 
 <!-- @sarrera -->
-Kantauri, haien bilduma berria, lanak, lanbideak eta herri-tradizioak berreskuratzen dituena, jolas- eta parte-hartze-esperientzia bihurtzeko.
+Kantauri Jokairen bilduma berria da, lanak, lanbideak eta herri-tradizioak berreskuratzen dituena jolas- eta parte-hartze-esperientzia bihurtzeko.
 
 Instalazioak kultura, jolasa eta sormena uztartzen ditu, publikoa memoria kolektibora hurbilduz eta euskal kulturaren elementuak modu aktibo, hurbil eta dibertigarrian balioan jarriz.

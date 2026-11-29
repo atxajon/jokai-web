@@ -70,11 +70,11 @@ Juego participativo para toda la familia. Ambientado en la montaña de Mari, los
 
 [Conoce Larun](larun/)
 
-### Mugarri
-tag: Más adulto · Cultural
-Un juego de capa más profunda, con simbología y estrategia. Una lectura adulta de la mitología vasca, ideal para grupos y jóvenes.
+### Kantauri
+tag: Nueva colección · Instalación
+Instalación de juegos que recupera trabajos, oficios y tradiciones populares y los convierte en experiencias lúdicas y participativas. Cultura, juego y creatividad para toda la comunidad.
 
-[Conoce Mugarri](#kontaktua)
+[Conoce Kantauri](kantauri/)
 
 
 <!-- @profesionalak -->
