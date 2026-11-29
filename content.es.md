@@ -24,14 +24,16 @@
 
 <!-- @meta -->
 brand: Jokai
+nav_gara: Quiénes somos
 nav_jokoak: Juegos
-nav_norentzat: Para quién
-nav_agenda: Agenda
-nav_pro: Profesionales
-nav_kontaktua: Contacto
+nav_ikuskizunak: Espectáculos
+nav_txalaparta: Txalaparta
+nav_musika: Música
+nav_zerbitzuak: Servicios
 
 
 <!-- @hero -->
+video: video/cabecera.mp4
 eyebrow: Juegos participativos de mitología vasca
 slogan: Euskal mitologia\neskuetan
 subtitle: Juegos sin pantallas para toda la familia. Entra en el mundo de Mari, Basajaun y Tartalo, todos juntos.

@@ -56,16 +56,37 @@ const PAGES = {
     content: "content", homeHref: "#hero",
     order: ["hero", "norentzat", "jokoak", "profesionalak",
             "iritziak", "faq", "agenda", "kontaktua"],
-    nav: [["#jokoak", "nav_jokoak"], ["#norentzat", "nav_norentzat"],
-          ["#agenda", "nav_agenda"], ["#profesionalak", "nav_pro"],
-          ["#kontaktua", "nav_kontaktua"]],
+    nav: [["nor-gara/", "nav_gara"], ["jokoak/", "nav_jokoak"],
+          ["#ikuskizunak", "nav_ikuskizunak"], ["#txalaparta", "nav_txalaparta"],
+          ["#musika", "nav_musika"], ["#profesionalak", "nav_zerbitzuak"]],
   },
   larun: {
     content: "../larun", homeHref: "../",   /* la página vive en /larun/ */
     order: ["hero", "sarrera", "mari", "montessori", "sortzaileak", "kontaktua"],
-    nav: [["../#jokoak", "nav_back"], ["#mari", "nav_mari"],
+    nav: [["../jokoak/", "nav_back"], ["#mari", "nav_mari"],
           ["#montessori", "nav_montessori"], ["#sortzaileak", "nav_sortzaileak"],
           ["#kontaktua", "nav_kontaktua"]],
+  },
+  gara: {
+    content: "../nor-gara", homeHref: "../",   /* la página vive en /nor-gara/ */
+    order: ["hero", "sarrera"],
+    nav: [["./", "nav_gara"], ["../jokoak/", "nav_jokoak"],
+          ["../#ikuskizunak", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
+          ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+  },
+  jokoak: {
+    content: "../jokoak", homeHref: "../",   /* la página vive en /jokoak/ */
+    order: ["hero", "jokolista"],
+    nav: [["../nor-gara/", "nav_gara"], ["./", "nav_jokoak"],
+          ["../#ikuskizunak", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
+          ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
+  },
+  kantauri: {
+    content: "../kantauri", homeHref: "../",   /* la página vive en /kantauri/ */
+    order: ["hero", "sarrera"],
+    nav: [["../nor-gara/", "nav_gara"], ["../jokoak/", "nav_jokoak"],
+          ["../#ikuskizunak", "nav_ikuskizunak"], ["../#txalaparta", "nav_txalaparta"],
+          ["../#musika", "nav_musika"], ["../#profesionalak", "nav_zerbitzuak"]],
   },
 };
 const PAGE = PAGES[document.body.dataset.page] || PAGES.home;
@@ -146,15 +167,6 @@ function parseContent(raw) {
   return out;
 }
 
-/* --- firma visual: barra rítmica de txalaparta --------------------- */
-function beatBar(animated) {
-  // 11 tablas; el ritmo (alto/bajo) imita el ttakun/herrena alternante.
-  const pattern = [3, 1, 2, 1, 3, 1, 2, 1, 3, 1, 2];
-  const planks = pattern.map((h, i) =>
-    `<span class="plank h${h}" style="--d:${i * 70}ms"></span>`).join("");
-  return `<div class="beatbar${animated ? " is-anim" : ""}" aria-hidden="true">${planks}</div>`;
-}
-
 /* --- renderizadores por sección ----------------------------------- */
 const R = {
   hero(s, meta) {
@@ -164,9 +176,9 @@ const R = {
       ? `<p class="hero__event"><span class="dot"></span>${mdInline(f.event)}</p>`
       : "";
     return `
-    <section id="hero" class="hero">
+    <section id="hero" class="hero${f.video ? " hero--video" : ""}">
+      ${f.video ? `<video class="hero__video" src="${esc(f.video)}" autoplay muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.parentNode.classList.remove('hero--video');this.remove()"></video>` : ""}
       <div class="wrap hero__inner">
-        ${beatBar(true)}
         ${f.eyebrow ? `<p class="eyebrow">${mdInline(f.eyebrow)}</p>` : ""}
         <h1 class="hero__slogan">${slogan}</h1>
         ${f.subtitle ? `<p class="hero__sub">${mdInline(f.subtitle)}</p>` : ""}
@@ -313,12 +325,22 @@ const textSection = (id, band) => (s) =>
 R.sarrera = textSection("sarrera");
 R.montessori = textSection("montessori", "band band--pro");
 
-/* Envoltorio común de sección con cabecera + divisor rítmico */
+/* Lista de juegos: cada ### es una tarjeta entera clicable (href:) */
+R.jokolista = (s) => {
+  const items = splitItems(s.body).map((it) => `
+    <a class="card card--game card--link" href="${esc(it.fields.href || "#")}">
+      <div class="card__head"><h3>${esc(it.title)}</h3></div>
+      ${md(it.body)}
+      ${it.fields.cta ? `<span class="card__cta">${esc(it.fields.cta)} <span aria-hidden="true">→</span></span>` : ""}
+    </a>`).join("");
+  return section("jokolista", s.fields, `<div class="grid grid-2">${items}</div>`);
+};
+
+/* Envoltorio común de sección con cabecera */
 function section(id, fields, inner, bandClass) {
   const head = `
     <header class="sec__head">
       ${fields.title ? `<h2 class="sec__title">${esc(fields.title)}</h2>` : ""}
-      ${beatBar(false)}
       ${fields.intro ? `<p class="sec__intro">${mdInline(fields.intro)}</p>` : ""}
     </header>`;
   return `
@@ -388,28 +410,39 @@ async function render(lang) {
 
 /* Interacciones: idioma + menú móvil + revelar barras al hacer scroll */
 function wireUp() {
+  document.querySelectorAll(".hero__video").forEach((v) => {
+    v.muted = true;
+    const p = v.play();
+    if (p && p.catch) p.catch(() => { /* autoplay bloqueado: queda la imagen de fondo */ });
+  });
   document.querySelectorAll(".langswitch__btn").forEach((b) =>
     b.addEventListener("click", () => setLang(b.dataset.lang)));
 
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
   if (toggle && nav) {
+    const bar = document.getElementById("topbar");
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
+      if (bar) bar.classList.toggle("is-menu-open", open);
     });
     nav.querySelectorAll("a").forEach((a) =>
       a.addEventListener("click", () => {
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
+        if (bar) bar.classList.remove("is-menu-open");
       }));
-  }
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-anim"); io.unobserve(e.target); } });
-    }, { threshold: 0.4 });
-    document.querySelectorAll(".sec .beatbar").forEach((b) => io.observe(b));
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => render(getLang()));
+/* Menú transparente sobre el hero; sólido en cuanto se hace scroll. Se registra una sola vez. */
+function initTopbar() {
+  const bar = document.getElementById("topbar");
+  if (!bar) return;
+  const update = () => bar.classList.toggle("is-solid", window.scrollY > 40);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
+document.addEventListener("DOMContentLoaded", () => { initTopbar(); render(getLang()); });

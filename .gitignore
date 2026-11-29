@@ -4,3 +4,6 @@ node_modules/
 .vscode/
 .idea/
 *.zip
+
+# vídeo original de plantilla (96 MB): no subir al repo
+video/original/

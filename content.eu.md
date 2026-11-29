@@ -21,14 +21,16 @@
 
 <!-- @meta -->
 brand: Jokai
+nav_gara: Nor gara
 nav_jokoak: Jokoak
-nav_norentzat: Norentzat
-nav_agenda: Agenda
-nav_pro: Profesionalak
-nav_kontaktua: Kontaktua
+nav_ikuskizunak: Ikuskizunak
+nav_txalaparta: Txalaparta
+nav_musika: Musika
+nav_zerbitzuak: Zerbitzuak
 
 
 <!-- @hero -->
+video: video/cabecera.mp4
 eyebrow: Euskal mitologiazko jolas parte-hartzaileak
 slogan: Euskal mitologia\neskuetan
 subtitle: Pantailarik gabeko jolasak familia osoarentzat. Mariren, Basajaunen eta Tartaloren munduan sartu, denok batera.
