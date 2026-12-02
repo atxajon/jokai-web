@@ -33,17 +33,13 @@ nav_zerbitzuak: Servicios
 
 
 <!-- @hero -->
-video: video/cabecera.mp4
-eyebrow: Juegos participativos de mitología vasca
-slogan: Euskal mitologia\neskuetan
-subtitle: Juegos sin pantallas para toda la familia. Entra en el mundo de Mari, Basajaun y Tartalo, todos juntos.
-cta_primary_label: Ver próxima sesión
-cta_primary_href: #agenda
-cta_secondary_label: Descubre los juegos
-cta_secondary_href: #jokoak
-event: Azpeitia · 16 de febrero · Larun
-
-<!-- ⚠️ RELLENAR: pon la próxima sesión real (lugar · fecha · juego). Si lo dejas vacío, el badge desaparece. -->
+video: video/web_bg_hero.mp4
+slogan: Juegos, txalaparta\ny música en directo
+subtitle: Jokai Produkzioak, productora de artes escénicas: instalaciones participativas de juegos, espectáculos y música en directo para fiestas, festivales, ayuntamientos y casas de cultura.
+cta_primary_label: Solicitar propuesta
+cta_primary_href: #kontaktua
+cta_secondary_label: Ver servicios
+cta_secondary_href: zerbitzuak/
 
 
 <!-- @norentzat -->
@@ -136,10 +132,10 @@ Sí, las plazas son limitadas. Mira la agenda y reserva tu sitio.
 <!-- @agenda -->
 title: Próximas sesiones
 
-### Azpeitia
-date: 2027-02-16
-place: Teatro Soreasu · Larun
-17:00 · Sesión familiar · Entrada libre ⚠️ RELLENAR
+### Leitza
+date: 2026-12-13
+place: Herri aretoa · Larun
+19:00 · Sesión familiar ⚠️ RELLENAR
 [Reservar plaza](#kontaktua)
 
 ### Tolosa

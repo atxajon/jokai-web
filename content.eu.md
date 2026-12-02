@@ -30,17 +30,13 @@ nav_zerbitzuak: Zerbitzuak
 
 
 <!-- @hero -->
-video: video/cabecera.mp4
-eyebrow: Euskal mitologiazko jolas parte-hartzaileak
-slogan: Euskal mitologia\neskuetan
-subtitle: Pantailarik gabeko jolasak familia osoarentzat. Mariren, Basajaunen eta Tartaloren munduan sartu, denok batera.
-cta_primary_label: Hurrengo saioa ikusi
-cta_primary_href: #agenda
-cta_secondary_label: Ezagutu jokoak
-cta_secondary_href: #jokoak
-event: Azpeitia · otsailak 16 · Larun
-
-<!-- ⚠️ BETE: jarri hurrengo benetako saioa (lekua · data · jokoa). Hutsik utziz gero, badge-a desagertu egiten da. -->
+video: video/web_bg_hero.mp4
+slogan: Jolasak, txalaparta\neta zuzeneko musika
+subtitle: Jokai Produkzioak, arte eszenikoen produktora: joko-instalazio parte-hartzaileak, ikuskizunak eta zuzeneko musika jaietarako, jaialdietarako, udalentzat eta kultur etxeentzat.
+cta_primary_label: Proposamena eskatu
+cta_primary_href: #kontaktua
+cta_secondary_label: Zerbitzuak ikusi
+cta_secondary_href: zerbitzuak/
 
 
 <!-- @norentzat -->
@@ -133,10 +129,10 @@ Bai, plazak mugatuak dira. Begiratu agenda eta erreserbatu zure tokia.
 <!-- @agenda -->
 title: Hurrengo saioak
 
-### Elizondo
-date: 2026-10-17
-place: Soreasu antzokia · Larun
-17:00 · Familia saioa · Sarrera libre ⚠️ BETE
+### Leitza
+date: 2026-12-13
+place: Herri aretoa · Larun
+19:00 · Familia saioa ⚠️ BETE
 [Plaza erreserbatu](#kontaktua)
 
 ### Tolosa
