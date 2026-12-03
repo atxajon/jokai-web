@@ -30,7 +30,7 @@ nav_zerbitzuak: Zerbitzuak
 
 
 <!-- @hero -->
-video: video/web_bg_hero.mp4
+video: video/web_bg.mp4
 slogan: Jolasak, txalaparta\neta zuzeneko musika
 subtitle: Jokai Produkzioak, arte eszenikoen produktora: joko-instalazio parte-hartzaileak, ikuskizunak eta zuzeneko musika jaietarako, jaialdietarako, udalentzat eta kultur etxeentzat.
 cta_primary_label: Proposamena eskatu

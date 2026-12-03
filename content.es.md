@@ -33,7 +33,7 @@ nav_zerbitzuak: Servicios
 
 
 <!-- @hero -->
-video: video/web_bg_hero.mp4
+video: video/web_bg.mp4
 slogan: Juegos, txalaparta\ny música en directo
 subtitle: Jokai Produkzioak, productora de artes escénicas: instalaciones participativas de juegos, espectáculos y música en directo para fiestas, festivales, ayuntamientos y casas de cultura.
 cta_primary_label: Solicitar propuesta
